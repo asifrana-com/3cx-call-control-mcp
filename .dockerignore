@@ -1,0 +1,16 @@
+node_modules
+dist
+coverage
+build
+*.mcpb
+.env
+.env.*
+.git
+.github
+docs
+evals
+test
+scripts
+PROGRESS.md
+*.log
+.DS_Store

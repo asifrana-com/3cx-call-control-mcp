@@ -1,0 +1,49 @@
+name: Bug report
+description: Something doesn't work as described.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. **Never paste API keys, real phone numbers, caller names or call data.** For security problems, use the Security tab instead (see SECURITY.md).
+  - type: input
+    id: version
+    attributes:
+      label: Server version
+      description: Output of `npx 3cx-call-control-mcp --version`
+    validations:
+      required: true
+  - type: input
+    id: pbx
+    attributes:
+      label: 3CX version
+      description: pbx_version from threecx_connection_check, e.g. 20.0.x
+  - type: dropdown
+    id: client
+    attributes:
+      label: MCP client
+      options: [Claude Desktop, Claude Code, Cursor, VS Code, Codex, Goose, Other]
+    validations:
+      required: true
+  - type: dropdown
+    id: transport
+    attributes:
+      label: Transport
+      options: [stdio (default), HTTP]
+  - type: input
+    id: tool
+    attributes:
+      label: Tool involved
+      placeholder: threecx_call_transfer_preview
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Include the exact error text (cause and next step) the tool returned.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      description: If possible, reproduce it against the mock (`npm run mock`).

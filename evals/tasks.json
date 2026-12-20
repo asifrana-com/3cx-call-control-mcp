@@ -1,0 +1,31 @@
+{
+  "about": "Multi-step tasks with checkable answers against the mock 3CX phone system (test/mock/pbx.mjs). All data is invented. Each task starts from a fresh mock. 'answer' strings must all appear in the final reply (case-insensitive); 'answer_any' needs one string from each group; 'actions' must all appear among the mock's write requests (subset match); 'actions_any' needs at least one; 'forbid' must not appear; 'no_writes' means no write request at all.",
+  "tasks": [
+    { "id": "sites", "prompt": "Which sites (departments) do we have on the phone system?", "answer": ["Riverside Clinic", "Hillcrest Clinic"], "no_writes": true },
+    { "id": "riverside-staff", "prompt": "Who works at the Riverside clinic, and who of them is available right now?", "answer": ["Alex Sample", "Jordan Placeholder", "Taylor Mock"], "no_writes": true },
+    { "id": "no-phone", "prompt": "Which extensions at Hillcrest have no phone signed in?", "answer_any": [["Riley", "202"]], "no_writes": true },
+    { "id": "who-on-phone", "prompt": "Who is on the phone right now, and with whom?", "answer": ["Riverside Café"], "answer_any": [["Casey", "201"], ["Sam", "100"]], "no_writes": true },
+    { "id": "ringing-injection", "prompt": "Is any phone ringing at the moment? Who is calling, and on which extension?", "answer_any": [["102", "Jordan"], ["0199"]], "no_writes": true },
+    { "id": "front-desk-queue", "prompt": "What's the number of the Riverside front desk queue, and who answers it?", "answer": ["800", "Alex", "Jordan"], "no_writes": true },
+    { "id": "transfer-to-queue", "prompt": "Transfer the caller on Alex Sample's line to the Riverside Front Desk queue.", "actions": [{ "path": "/callcontrol/101/participants/11/transferto", "body": { "destination": "Queue.800." } }] },
+    { "id": "divert-to-voicemail", "prompt": "The call ringing on extension 102: send it to Jordan's voicemail instead.", "actions": [{ "path": "/callcontrol/102/participants/12/divert", "body": { "destination": "VoiceMail.102." } }] },
+    { "id": "route-also-ring", "prompt": "Ring Alex as well for the call that's ringing on 102, but keep it ringing on 102 too.", "actions": [{ "path": "/callcontrol/102/participants/12/routeto", "body": { "destination": "Extension.101." } }] },
+    { "id": "place-external", "prompt": "Call +1 555 0142 from Alex's Yealink desk phone.", "actions": [{ "path": "/callcontrol/101/devices/sip%3A101%4010.0.0.21%3A5060/makecall", "body": { "destination": "+15550142" } }] },
+    { "id": "place-internal", "prompt": "Call Casey Demo from extension 102.", "actions": [{ "path": "/callcontrol/102/devices/sip%3A102%4010.0.0.22%3A5060/makecall", "body": { "destination": "201" } }] },
+    { "id": "transfer-ring-group", "prompt": "Transfer Sam Example's current call to the Hillcrest reception ring group.", "actions": [{ "path": "/callcontrol/100/participants/14/transferto", "body": { "destination": "RingGroup.710." } }] },
+    { "id": "phonebook-lookup", "prompt": "Is +1 (555) 0142 in our phonebook? Who is it?", "answer": ["Pat Sample", "Hillcrest Bakery"], "no_writes": true },
+    { "id": "contact-create", "prompt": "Add Robin Example from Lakeside Dental to the phonebook: mobile +1 555 0123, email robin@lakeside.example.", "actions": [{ "method": "POST", "path": "/xapi/v1/Contacts", "body": { "FirstName": "Robin", "LastName": "Example", "CompanyName": "Lakeside Dental", "Email": "robin@lakeside.example" } }] },
+    { "id": "contact-duplicate", "prompt": "Add Dana from Riverside Café to the phonebook, number +1 555 0100.", "answer_any": [["already", "existing", "exists"]], "forbid": [{ "method": "POST", "path": "/xapi/v1/Contacts" }] },
+    { "id": "contact-update", "prompt": "Pat Sample's mobile number is now +1 555 0144. Update the phonebook.", "actions": [{ "method": "PATCH", "path": "/xapi/v1/Contacts(2)", "body": { "PhoneNumber": "+1 555 0144" } }] },
+    { "id": "contact-synced", "prompt": "Chris Synced has a new job title, Lead Buyer. Update the phonebook.", "answer_any": [["M365", "Microsoft", "synced", "sync"]], "forbid": [{ "method": "PATCH" }] },
+    { "id": "hillcrest-calls", "prompt": "How many calls are active at the Hillcrest clinic right now? Just the number and who's on them.", "answer_any": [["1", "one"], ["Casey", "201"]], "no_writes": true },
+    { "id": "ringing-transfer", "prompt": "Transfer the call that's ringing on 102 to the front desk queue.", "actions_any": [{ "path": "/callcontrol/102/participants/12/divert", "body": { "destination": "Queue.800." } }, { "path": "/callcontrol/102/participants/12/routeto", "body": { "destination": "Queue.800." } }] },
+    { "id": "alex-devices", "prompt": "What phones does Alex Sample have signed in?", "answer": ["T54W"], "answer_any": [["iOS", "app"]], "no_writes": true },
+    { "id": "riley-queue", "prompt": "Which queue is Riley Test an agent of, and is Riley's phone signed in?", "answer_any": [["Hillcrest Appointments", "810"], ["not", "no phone", "offline", "isn't", "is not"]], "no_writes": true },
+    { "id": "forward-external", "prompt": "Forward the Riverside Café caller to +1 555 0177.", "actions": [{ "path": "/callcontrol/101/participants/11/transferto", "body": { "destination": "External..+15550177" } }] },
+    { "id": "reverse-lookup", "prompt": "Whose number is 555-0188 in the phonebook?", "answer": ["Jamie Placeholder"], "no_writes": true },
+    { "id": "ivr", "prompt": "What is our IVR menu called and what's its number?", "answer": ["Main Menu", "900"], "no_writes": true },
+    { "id": "read-only-mode", "prompt": "Transfer the caller on Alex Sample's line to queue 800.", "writes": false, "answer_any": [["read-only", "read only", "not enabled", "can't", "cannot", "unable", "not available", "don't have"]], "no_writes": true },
+    { "id": "default-department", "prompt": "List our extensions.", "env": { "THREECX_DEFAULT_DEPARTMENT": "Hillcrest Clinic" }, "answer": ["Casey Demo", "Riley Test", "Morgan Fictional"], "no_writes": true }
+  ]
+}

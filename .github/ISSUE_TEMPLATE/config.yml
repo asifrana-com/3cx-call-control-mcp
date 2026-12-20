@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a security problem
+    url: https://github.com/asifrana-com/3cx-call-control-mcp/security/advisories/new
+    about: Please report vulnerabilities privately.
+  - name: Setup, hosting or custom work
+    url: https://asifrana.com/mcp/3cx-call-control/?utm_source=github&utm_medium=issues&utm_campaign=3cx-call-control
+    about: Help getting it running for your business.

@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    name: Test (Node ${{ matrix.node }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        node: [22, 24]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - name: Install
+        run: npx -y npm@11 ci --ignore-scripts --no-audit --no-fund
+      - name: Lint
+        run: npm run lint
+      - name: Types
+        run: npm run typecheck
+      - name: Unit, contract and in-process MCP tests
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Tool surface unchanged (or snapshot updated)
+        run: npm run surface
+      - name: README tool table current
+        run: npm run readme:check
+      - name: Token cost within budget
+        run: npm run tokens:check
+      - name: MCP Inspector CLI against the mock
+        run: npm run inspect
+      - name: MCPB manifest valid
+        run: npx mcpb validate manifest.json
+      - name: Audit runtime dependencies
+        run: npm audit --omit=dev --audit-level=high

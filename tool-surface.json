@@ -1,0 +1,491 @@
+[
+  {
+    "name": "threecx_call_place_commit",
+    "title": "Place a call",
+    "access": "write",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "confirmation_token",
+        "device_id",
+        "from_extension",
+        "ring_timeout_seconds",
+        "to"
+      ],
+      "required": [
+        "confirmation_token",
+        "from_extension",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "action",
+      "final_status",
+      "next_step",
+      "outcome",
+      "participant",
+      "reason",
+      "summary"
+    ]
+  },
+  {
+    "name": "threecx_call_place_preview",
+    "title": "Preview placing a call",
+    "access": "preview",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "device_id",
+        "from_extension",
+        "ring_timeout_seconds",
+        "to"
+      ],
+      "required": [
+        "from_extension",
+        "to"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "confirmation_token",
+      "expires_at",
+      "from",
+      "ring_timeout_seconds",
+      "summary",
+      "to",
+      "warnings"
+    ]
+  },
+  {
+    "name": "threecx_call_route_commit",
+    "title": "Divert or route a call",
+    "access": "write",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "confirmation_token",
+        "destination",
+        "extension",
+        "mode",
+        "participant_id",
+        "ring_timeout_seconds"
+      ],
+      "required": [
+        "confirmation_token",
+        "destination",
+        "extension",
+        "mode",
+        "participant_id"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "action",
+      "final_status",
+      "next_step",
+      "outcome",
+      "participant",
+      "reason",
+      "summary"
+    ]
+  },
+  {
+    "name": "threecx_call_route_preview",
+    "title": "Preview diverting or routing a call",
+    "access": "preview",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "destination",
+        "extension",
+        "mode",
+        "participant_id",
+        "ring_timeout_seconds"
+      ],
+      "required": [
+        "destination",
+        "extension",
+        "mode",
+        "participant_id"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "call",
+      "confirmation_token",
+      "data_notice",
+      "destination",
+      "expires_at",
+      "mode",
+      "ring_timeout_seconds",
+      "summary",
+      "warnings"
+    ]
+  },
+  {
+    "name": "threecx_call_transfer_commit",
+    "title": "Transfer a call",
+    "access": "write",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "confirmation_token",
+        "destination",
+        "extension",
+        "participant_id"
+      ],
+      "required": [
+        "confirmation_token",
+        "destination",
+        "extension",
+        "participant_id"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "action",
+      "final_status",
+      "next_step",
+      "outcome",
+      "participant",
+      "reason",
+      "summary"
+    ]
+  },
+  {
+    "name": "threecx_call_transfer_preview",
+    "title": "Preview transferring a call",
+    "access": "preview",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "destination",
+        "extension",
+        "participant_id"
+      ],
+      "required": [
+        "destination",
+        "extension",
+        "participant_id"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "call",
+      "confirmation_token",
+      "data_notice",
+      "destination",
+      "expires_at",
+      "summary",
+      "warnings"
+    ]
+  },
+  {
+    "name": "threecx_calls_list",
+    "title": "List active calls",
+    "access": "read",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "all_departments",
+        "department_id",
+        "extension",
+        "response_format",
+        "status"
+      ],
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": [
+      "call_count",
+      "calls",
+      "data_notice",
+      "department",
+      "monitored_extensions",
+      "notice"
+    ]
+  },
+  {
+    "name": "threecx_connection_check",
+    "title": "Check the 3CX connection",
+    "access": "read",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [],
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": [
+      "call_control_api",
+      "configuration_api",
+      "default_department",
+      "default_department_problem",
+      "notes",
+      "pbx_url",
+      "pbx_version",
+      "writes_enabled"
+    ]
+  },
+  {
+    "name": "threecx_contact_create",
+    "title": "Add a phonebook contact",
+    "access": "write",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "allow_duplicate",
+        "business",
+        "business_2",
+        "business_fax",
+        "company",
+        "department",
+        "email",
+        "first_name",
+        "home",
+        "last_name",
+        "mobile",
+        "mobile_2",
+        "other",
+        "pager",
+        "title"
+      ],
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": [
+      "contact",
+      "summary"
+    ]
+  },
+  {
+    "name": "threecx_contact_update",
+    "title": "Update a phonebook contact",
+    "access": "write",
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "business",
+        "business_2",
+        "business_fax",
+        "company",
+        "contact_id",
+        "department",
+        "email",
+        "first_name",
+        "home",
+        "last_name",
+        "mobile",
+        "mobile_2",
+        "other",
+        "pager",
+        "title"
+      ],
+      "required": [
+        "contact_id"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "changed",
+      "contact",
+      "summary"
+    ]
+  },
+  {
+    "name": "threecx_contacts_search",
+    "title": "Search the company phonebook",
+    "access": "read",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "cursor",
+        "email",
+        "limit",
+        "phone",
+        "query",
+        "response_format"
+      ],
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": [
+      "contacts",
+      "data_notice",
+      "next_cursor",
+      "notice",
+      "total"
+    ]
+  },
+  {
+    "name": "threecx_departments_list",
+    "title": "List departments (sites)",
+    "access": "read",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "cursor",
+        "limit",
+        "response_format",
+        "search"
+      ],
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": [
+      "departments",
+      "next_cursor",
+      "notice",
+      "total"
+    ]
+  },
+  {
+    "name": "threecx_destinations_list",
+    "title": "List queues, ring groups and IVRs",
+    "access": "read",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "all_departments",
+        "cursor",
+        "department_id",
+        "kind",
+        "limit",
+        "response_format",
+        "search"
+      ],
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": [
+      "department",
+      "destinations",
+      "next_cursor",
+      "notice",
+      "total"
+    ]
+  },
+  {
+    "name": "threecx_extension_get",
+    "title": "Get one extension with its phones and calls",
+    "access": "read",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "extension",
+        "response_format"
+      ],
+      "required": [
+        "extension"
+      ],
+      "additionalProperties": false
+    },
+    "output": [
+      "control",
+      "data_notice",
+      "directory_detail",
+      "extension"
+    ]
+  },
+  {
+    "name": "threecx_extensions_list",
+    "title": "List extensions (users)",
+    "access": "read",
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true
+    },
+    "input": {
+      "properties": [
+        "all_departments",
+        "cursor",
+        "department_id",
+        "limit",
+        "registered_only",
+        "response_format",
+        "search"
+      ],
+      "required": [],
+      "additionalProperties": false
+    },
+    "output": [
+      "department",
+      "extensions",
+      "next_cursor",
+      "notice",
+      "total"
+    ]
+  }
+]

@@ -1,0 +1,158 @@
+{
+  "manifest_version": "0.3",
+  "name": "3cx-call-control-mcp",
+  "display_name": "3CX Call Control",
+  "version": "0.1.0",
+  "description": "Place, transfer and route calls and keep the phonebook up to date on a 3CX phone system. Unofficial; read-only by default.",
+  "long_description": "Unofficial MCP server for 3CX V20. It lets Claude see extensions, departments (sites), queues, ring groups and live calls, search the company phonebook, and, when you turn on write tools, place calls from a chosen phone, transfer, divert or route calls to people, queues, ring groups, IVRs, voicemail or outside numbers, and add or update phonebook contacts.\n\nEvery call action is previewed first and needs a confirmed, single-use token. It talks only to your own 3CX system. Needs a 3CX AI Edition licence with 8 or more simultaneous calls and an API client (Admin > Integrations > API).\n\nNot affiliated with, endorsed by or sponsored by 3CX Ltd.",
+  "icon": "icon.png",
+  "author": {
+    "name": "Asif Ali Rana",
+    "email": "hola@asifrana.com",
+    "url": "https://asifrana.com"
+  },
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/asifrana-com/3cx-call-control-mcp.git"
+  },
+  "homepage": "https://asifrana.com/mcp/3cx-call-control/",
+  "documentation": "https://github.com/asifrana-com/3cx-call-control-mcp#readme",
+  "support": "https://github.com/asifrana-com/3cx-call-control-mcp/issues",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.js",
+    "mcp_config": {
+      "command": "node",
+      "args": [
+        "${__dirname}/server/index.js"
+      ],
+      "env": {
+        "THREECX_BASE_URL": "${user_config.base_url}",
+        "THREECX_CLIENT_ID": "${user_config.client_id}",
+        "THREECX_CLIENT_SECRET": "${user_config.client_secret}",
+        "THREECX_DEFAULT_DEPARTMENT": "${user_config.default_department}",
+        "THREECX_ENABLE_WRITES": "${user_config.enable_writes}"
+      }
+    }
+  },
+  "tools": [
+    {
+      "name": "threecx_connection_check",
+      "description": "Checks that the server can sign in to the 3CX phone system and reports what it can reach: the PBX version, whether the Configuration API (directory, phonebook) and the Call Control API (live calls) answer, and which extensions the API client is allowed to control."
+    },
+    {
+      "name": "threecx_departments_list",
+      "description": "Lists the departments in the 3CX phone system."
+    },
+    {
+      "name": "threecx_extensions_list",
+      "description": "Lists extensions (users) in the 3CX phone system with their number, name, whether a phone is signed in, their status profile and departments."
+    },
+    {
+      "name": "threecx_extension_get",
+      "description": "Gets one extension: the person's name, status and departments, the phones and apps signed in to it (device IDs used when placing a call), and the calls it is on right now with their participant IDs."
+    },
+    {
+      "name": "threecx_destinations_list",
+      "description": "Lists the places a call can be sent other than a person: call queues, ring groups and digital receptionists (IVR menus), with their numbers and departments."
+    },
+    {
+      "name": "threecx_calls_list",
+      "description": "Lists the calls happening right now on the extensions this API client monitors, grouped by call."
+    },
+    {
+      "name": "threecx_contacts_search",
+      "description": "Searches the 3CX company phonebook, which 3CX uses to show caller names."
+    },
+    {
+      "name": "threecx_call_place_preview",
+      "description": "Shows exactly what placing a call would do, without calling anyone: which extension and which of its phones will make the call, and what the number to call is (a person, queue, ring group or outside number)."
+    },
+    {
+      "name": "threecx_call_place_commit",
+      "description": "Places the call shown by threecx_call_place_preview: the chosen phone of the extension calls the number."
+    },
+    {
+      "name": "threecx_call_transfer_preview",
+      "description": "Shows exactly what a transfer would do, without changing the call: which call (extension, caller name and number) and where it would go (a person, queue, ring group, IVR, voicemail box or outside number)."
+    },
+    {
+      "name": "threecx_call_transfer_commit",
+      "description": "Transfers the call shown by threecx_call_transfer_preview."
+    },
+    {
+      "name": "threecx_call_route_preview",
+      "description": "Shows exactly what diverting or routing a call would do, without changing it: which call (extension, caller name and number), the mode, and where it would go."
+    },
+    {
+      "name": "threecx_call_route_commit",
+      "description": "Diverts or routes the call shown by threecx_call_route_preview."
+    },
+    {
+      "name": "threecx_contact_create",
+      "description": "Adds a contact to the 3CX company phonebook, so 3CX shows their name when they call."
+    },
+    {
+      "name": "threecx_contact_update",
+      "description": "Changes fields of an existing phonebook contact, found with threecx_contacts_search."
+    }
+  ],
+  "tools_generated": false,
+  "keywords": [
+    "3cx",
+    "telephony",
+    "voip",
+    "pbx",
+    "call-control",
+    "phonebook"
+  ],
+  "license": "Apache-2.0",
+  "privacy_policies": [
+    "https://asifrana.com/privacy/"
+  ],
+  "compatibility": {
+    "platforms": [
+      "darwin",
+      "win32",
+      "linux"
+    ],
+    "runtimes": {
+      "node": ">=22.0.0"
+    }
+  },
+  "user_config": {
+    "base_url": {
+      "type": "string",
+      "title": "3CX address",
+      "description": "The https address you open the 3CX web client with, e.g. https://yourcompany.3cx.us",
+      "required": true
+    },
+    "client_id": {
+      "type": "string",
+      "title": "API client ID",
+      "description": "From Admin > Integrations > API in 3CX.",
+      "required": true
+    },
+    "client_secret": {
+      "type": "string",
+      "title": "API key",
+      "description": "Shown once when the API client was created.",
+      "sensitive": true,
+      "required": true
+    },
+    "default_department": {
+      "type": "string",
+      "title": "Default department (optional)",
+      "description": "Department (site) name or ID used when a request names none.",
+      "required": false,
+      "default": ""
+    },
+    "enable_writes": {
+      "type": "boolean",
+      "title": "Allow call actions and phonebook changes",
+      "description": "Adds tools that place, transfer and route calls (each previewed first) and add or update phonebook contacts.",
+      "required": false,
+      "default": false
+    }
+  }
+}

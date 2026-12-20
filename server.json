@@ -1,0 +1,64 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "com.asifrana/3cx-call-control",
+  "title": "3CX Call Control",
+  "description": "Place, transfer and route 3CX calls and keep the 3CX phonebook up to date. Read-only by default.",
+  "version": "0.1.0",
+  "websiteUrl": "https://asifrana.com/mcp/3cx-call-control/",
+  "repository": {
+    "url": "https://github.com/asifrana-com/3cx-call-control-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "3cx-call-control-mcp",
+      "version": "0.1.0",
+      "runtimeHint": "npx",
+      "transport": {
+        "type": "stdio"
+      },
+      "environmentVariables": [
+        {
+          "name": "THREECX_BASE_URL",
+          "description": "Your 3CX address, e.g. https://yourcompany.3cx.us",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "THREECX_CLIENT_ID",
+          "description": "API client ID from Admin > Integrations > API",
+          "isRequired": true,
+          "format": "string"
+        },
+        {
+          "name": "THREECX_CLIENT_SECRET",
+          "description": "API key shown when the API client was created",
+          "isRequired": true,
+          "isSecret": true,
+          "format": "string"
+        },
+        {
+          "name": "THREECX_DEFAULT_DEPARTMENT",
+          "description": "Department (site) name or ID used when a request names none",
+          "isRequired": false,
+          "format": "string"
+        },
+        {
+          "name": "THREECX_ENABLE_WRITES",
+          "description": "true adds tools that place, transfer and route calls and edit the phonebook",
+          "isRequired": false,
+          "format": "boolean",
+          "default": "false"
+        },
+        {
+          "name": "READ_ONLY",
+          "description": "true always removes write tools",
+          "isRequired": false,
+          "format": "boolean",
+          "default": "false"
+        }
+      ]
+    }
+  ]
+}

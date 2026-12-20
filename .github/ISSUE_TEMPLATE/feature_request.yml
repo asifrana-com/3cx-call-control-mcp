@@ -1,0 +1,22 @@
+name: Feature request
+description: A task you'd like the assistant to be able to do with 3CX.
+labels: [enhancement]
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: The task
+      description: Describe it as you'd ask the assistant, e.g. "Send every call for the Hillcrest clinic to its after-hours queue".
+    validations:
+      required: true
+  - type: textarea
+    id: today
+    attributes:
+      label: How do you do it today?
+  - type: dropdown
+    id: write
+    attributes:
+      label: Does it change anything in 3CX?
+      options:
+        - 'No, it only reads'
+        - 'Yes, it changes calls, contacts or settings'
