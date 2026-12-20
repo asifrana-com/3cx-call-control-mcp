@@ -141,7 +141,7 @@ jobs:
           rm -f "$archive" "$archive.sigstore.json"
       - name: Authenticate (HTTP key file at asifrana.com/.well-known/mcp-registry-auth)
         env:
-          MCP_PRIVATE_KEY: ${{ secrets.MCP_PRIVATE_KEY }}
+          MCP_PRIVATE_KEY: ${{ secrets.MCP_REGISTRY_PRIVATE_KEY }}
         run: ./mcp-publisher login http --domain asifrana.com --private-key "${MCP_PRIVATE_KEY}"
       - name: Publish to the MCP Registry
         run: ./mcp-publisher publish
