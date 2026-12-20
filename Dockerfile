@@ -3,7 +3,7 @@
 #   docker run -i --rm -e THREECX_BASE_URL -e THREECX_CLIENT_ID -e THREECX_CLIENT_SECRET 3cx-call-control-mcp
 # HTTP mode: see docs/hosting/docker-compose.md
 
-FROM node:22-alpine AS build
+FROM node:25-alpine AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 # npm 11 from npx: some npm 10 releases fail on this dependency tree.
@@ -12,7 +12,7 @@ COPY tsconfig.json tsconfig.build.json ./
 COPY src ./src
 RUN npm run build && npx -y npm@11 prune --omit=dev --ignore-scripts
 
-FROM node:22-alpine
+FROM node:25-alpine
 LABEL org.opencontainers.image.title="3CX Call Control MCP Server" \
       org.opencontainers.image.description="Unofficial MCP server for 3CX: place, transfer and route calls, and update the phonebook. Read-only by default." \
       org.opencontainers.image.licenses="Apache-2.0" \
