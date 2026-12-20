@@ -10,8 +10,7 @@ Unofficial [Model Context Protocol](https://modelcontextprotocol.io) server that
 
 Built and maintained by **Asif Ali Rana**. Need it set up for your business, hosted in your own cloud, or extended? → [asifrana.com/mcp/3cx-call-control](https://asifrana.com/mcp/3cx-call-control/?utm_source=github&utm_medium=readme&utm_campaign=3cx-call-control)
 
-<!-- TODO: record docs/demo.gif (20-40 s, mock phone system): "Transfer the caller on Alex's line to the front desk queue", showing the preview and the commit. -->
-![3CX Call Control MCP Server demo: an assistant previews and then transfers a call to a queue](docs/demo.gif)
+![3CX Call Control MCP Server demo: the assistant previews a call transfer to a queue and transfers it after you confirm](docs/demo.gif)
 
 ## Works alongside 3CX's own MCP server
 
