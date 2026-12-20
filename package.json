@@ -35,7 +35,8 @@
     "smoke": "node scripts/smoke.mjs",
     "evals": "node evals/run.mjs",
     "mcpb": "node scripts/build-mcpb.mjs",
-    "social-preview": "node scripts/social-preview.mjs"
+    "social-preview": "node scripts/social-preview.mjs",
+    "prepublishOnly": "npm run build"
   },
   "keywords": [
     "mcp",
