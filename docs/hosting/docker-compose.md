@@ -24,9 +24,8 @@ Keep `.env` out of version control and readable only by the account that runs Do
 ```yaml
 services:
   3cx-call-control-mcp:
-    image: ghcr.io/asifrana-com/3cx-call-control-mcp:latest
-    # or build from a clone of the repo:
-    # build: .
+    build: https://github.com/asifrana-com/3cx-call-control-mcp.git
+    # or, from a clone of the repo: build: .
     restart: unless-stopped
     env_file: .env
     environment:

@@ -5,10 +5,24 @@
       "release-type": "node",
       "bump-minor-pre-major": true,
       "extra-files": [
-        { "type": "json", "path": "server.json", "jsonpath": "$.version" },
-        { "type": "json", "path": "server.json", "jsonpath": "$.packages[0].version" },
-        { "type": "json", "path": "manifest.json", "jsonpath": "$.version" }
-      ]
+        {
+          "type": "json",
+          "path": "server.json",
+          "jsonpath": "$.version"
+        },
+        {
+          "type": "json",
+          "path": "server.json",
+          "jsonpath": "$.packages[0].version"
+        },
+        {
+          "type": "json",
+          "path": "manifest.json",
+          "jsonpath": "$.version"
+        }
+      ],
+      "package-name": "3cx-call-control-mcp",
+      "include-component-in-tag": false
     }
   }
 }

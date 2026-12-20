@@ -1,6 +1,6 @@
 # syntax=docker/dockerfile:1
 # 3CX Call Control MCP Server. stdio by default:
-#   docker run -i --rm -e THREECX_BASE_URL -e THREECX_CLIENT_ID -e THREECX_CLIENT_SECRET ghcr.io/asifrana-com/3cx-call-control-mcp
+#   docker run -i --rm -e THREECX_BASE_URL -e THREECX_CLIENT_ID -e THREECX_CLIENT_SECRET 3cx-call-control-mcp
 # HTTP mode: see docs/hosting/docker-compose.md
 
 FROM node:22-alpine AS build

@@ -124,9 +124,10 @@ env = { THREECX_BASE_URL = "https://yourcompany.3cx.us", THREECX_CLIENT_ID = "cl
 <details><summary>Docker</summary>
 
 ```bash
+docker build -t 3cx-call-control-mcp https://github.com/asifrana-com/3cx-call-control-mcp.git
 docker run -i --rm \
   -e THREECX_BASE_URL -e THREECX_CLIENT_ID -e THREECX_CLIENT_SECRET \
-  ghcr.io/asifrana-com/3cx-call-control-mcp
+  3cx-call-control-mcp
 ```
 </details>
 
